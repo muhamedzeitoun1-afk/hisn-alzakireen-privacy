@@ -112,7 +112,7 @@
       <div class="meta">
         المطور (Developer): <strong>ZAI.DEV</strong> &nbsp;|&nbsp;
         اسم الحزمة (Package): <code>com.hisnalzakireen.app</code> &nbsp;|&nbsp;
-        تاريخ السريان (Effective Date): <strong>2026-12-03</strong>
+        تاريخ السريان (Effective Date): <strong>2026-12-26</strong>
       </div>
     </header>
 
@@ -131,7 +131,8 @@
       <ul>
         <li><strong>لا توجد حسابات أو تسجيل دخول:</strong> يعمل التطبيق بالكامل بدون إنشاء حساب أو إدخال اسم أو بريد إلكتروني أو رقم هاتف.</li>
         <li><strong>لا توجد إعلانات أو تتبّع:</strong> لا يستخدم التطبيق معرّف الإعلانات (Advertising ID) ولا يحتوي على حزم إعلانية أو حزم تحليلات خارجية.</li>
-        <li><strong>لا توجد مشاركة للبيانات:</strong> لا تتم مشاركة أي بيانات مع جهات خارجية أو شركات أو شبكات إعلانية.</li>
+        <li><strong>الإشعارات السحابية (Firebase Cloud Messaging):</strong> يستخدم التطبيق خدمة <strong>Firebase Cloud Messaging (FCM)</strong> من Google لإرسال إشعارات التذكير بالأذكار والمناسبات الدينية. قد تُنشئ هذه الخدمة رمزاً تقنياً مجهولاً خاصاً بالجهاز (FCM Registration Token) يُستخدم حصرياً لتوصيل الإشعارات، ولا يرتبط بأي اسم أو بريد إلكتروني أو رقم هاتف، ولا يُستخدم للإعلانات أو التتبع.</li>
+        <li><strong>لا توجد مشاركة للبيانات لأغراض تسويقية:</strong> لا تُباع أو تُشارك أي بيانات شخصية مع جهات إعلانية أو وسطاء بيانات.</li>
       </ul>
     </section>
 
@@ -146,15 +147,15 @@
         </li>
         <li>
           <strong>الإنترنت وحالة الشبكة (<code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>):</strong>
-          يُستخدم فقط عندما تطلب صراحةً الاستماع إلى التلاوات الصوتية للأذكار عبر الإنترنت، ولا يُستخدم لإرسال أي بيانات خاصة بك.
+          يُستخدم فقط عند طلبك الاستماع إلى التلاوات الصوتية للأذكار عبر الإنترنت، وللاتصال بخدمة <strong>Firebase Cloud Messaging</strong> لاستقبال إشعارات التذكير بالأذكار.
         </li>
         <li>
           <strong>المنبّهات والإشعارات وشاشة القفل (<code>SCHEDULE_EXACT_ALARM</code>, <code>POST_NOTIFICATIONS</code>, <code>USE_FULL_SCREEN_INTENT</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>VIBRATE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>):</strong>
           تُستخدم لتشغيل منبّه الأذان في أوقات الصلاة الدقيقة وإظهار شاشة الأذان على شاشة القفل، وإرسال تذكيرات الأذكار اليومية التي تضبطها بنفسك.
         </li>
         <li>
-          <strong>السبحة العائمة (<code>SYSTEM_ALERT_WINDOW</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong>
-          اختياري، ويُستخدم فقط إذا قمت بتفعيل ميزة «السبحة العائمة» يدويًا لتظهر فوق التطبيقات الأخرى.
+          <strong>السبحة العائمة والتقويم العائم (<code>SYSTEM_ALERT_WINDOW</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong>
+          اختياري، ويُستخدم فقط إذا قمت بتفعيل ميزة «السبحة العائمة» أو «التقويم العائم» يدوياً لتظهرا فوق التطبيقات الأخرى.
         </li>
         <li>
           <strong>اختيار ملف صوتي للأذان:</strong>
@@ -199,7 +200,8 @@
       <ul>
         <li><strong>No Accounts or Login:</strong> All features work without registration, email, phone number, or user accounts.</li>
         <li><strong>No Ads or Tracking:</strong> The app contains zero advertisements, does not use the Advertising ID, and includes no third-party analytics SDKs.</li>
-        <li><strong>No Third-Party Sharing:</strong> No user data is shared with external parties, advertisers, or data brokers.</li>
+        <li><strong>Push Notifications (Firebase Cloud Messaging):</strong> The app uses Google's <strong>Firebase Cloud Messaging (FCM)</strong> solely to deliver general Adhkar reminder notifications. FCM generates an anonymous device registration token used only to route notifications. It is not linked to your name, email address, or phone number, and is never used for advertising or cross-app tracking.</li>
+        <li><strong>No Marketing Sharing:</strong> No personal data is sold or shared with advertisers or data brokers.</li>
       </ul>
     </section>
 
@@ -213,15 +215,15 @@
         </li>
         <li>
           <strong>Internet &amp; Network State (<code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>):</strong>
-          Used solely when you explicitly choose to stream Dhikr audio recitations. No personal data is transmitted.
+          Used solely when you explicitly choose to stream Dhikr audio recitations and to receive Adhkar reminder notifications via <strong>Firebase Cloud Messaging</strong>.
         </li>
         <li>
           <strong>Alarms, Notifications &amp; Lock-Screen Display (<code>SCHEDULE_EXACT_ALARM</code>, <code>POST_NOTIFICATIONS</code>, <code>USE_FULL_SCREEN_INTENT</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>VIBRATE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>):</strong>
           Used solely to deliver exact prayer time (Adhan) alarms, display the Adhan screen when the device is locked, and fire user-scheduled Adhkar reminders.
         </li>
         <li>
-          <strong>Floating Tasbih Overlay (<code>SYSTEM_ALERT_WINDOW</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong>
-          Optional; used only when you manually enable the Floating Tasbih counter over other apps.
+          <strong>Floating Tasbih &amp; Floating Calendar Overlays (<code>SYSTEM_ALERT_WINDOW</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong>
+          Optional; used only when you manually enable the Floating Tasbih counter or Floating Calendar over other apps.
         </li>
         <li>
           <strong>Custom Adhan Audio Picker:</strong>
